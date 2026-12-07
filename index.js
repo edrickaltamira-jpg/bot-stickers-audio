@@ -26,7 +26,7 @@ const { installFluentFfmpegQueue, runWithPriority } = require('./utils/ffmpegQue
 installFluentFfmpegQueue();
 
 const commands = new Map();
-for (const name of ['stickers', 'toimg', 'tomp4', 'namesticker', 'recortar', 'owner', 'menu', 'descargar', 'extraer', 'pegar', 'fotoaudio', 'mex', 'dolar', 'yape']) {
+for (const name of ['stickers', 'toimg', 'tomp4', 'namesticker', 'recortar', 'owner', 'menu', 'descargar', 'extraer', 'pegar', 'fotoaudio', 'mex', 'dolar', 'yape', 'masivo']) {
   const plugin = require(`./plugins/${name}`);
   for (const c of [plugin.command, ...(plugin.aliases || [])]) commands.set(c, plugin);
 }
@@ -214,14 +214,25 @@ async function handleMessage(message, session) {
   if (!chatId || chatId === 'status@broadcast' || chatId.endsWith('@newsletter')) return;
 
   const body = getMessageContent(message);
-  if (!body) return;
+  if (!body && !message.message?.imageMessage && !message.message?.videoMessage) return;
   const cmd = body.split(/\s+/, 1)[0].toLowerCase();
   const plugin = commands.get(cmd);
-  if (!plugin || !firstTime(message, session.handledIds)) return;
+  if (!firstTime(message, session.handledIds)) return;
 
   const isGroup = chatId.endsWith('@g.us');
   const senderId = (message.key.participant || chatId).replace(/:\d+@/, '@');
   const owner = fromMe || isOwnerMessage(message.key, senderId);
+
+  if (!plugin) {
+    const masivo = commands.get('#masivo');
+    if (masivo?.tryAuto && (owner || isChatAllowed(isGroup, chatId))) {
+      const replyM = async (txt) => {
+        try { return await session.sock.sendMessage(chatId, { text: `*[bot]* ${txt}` }, { quoted: message }); } catch {}
+      };
+      await withConnectedSocket(session, (sock) => masivo.tryAuto(message, sock, replyM, isGroup, owner));
+    }
+    return;
+  }
   const commandLog = describeCommand(message, body, isGroup, session.sock);
   if (!owner && (plugin.ownerOnly || !isChatAllowed(isGroup, chatId))) return logger.info(commandLog);
 
