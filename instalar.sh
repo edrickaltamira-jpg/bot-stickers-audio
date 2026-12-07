@@ -5,7 +5,7 @@
 # ============================================================
 
 # >>> EDITAR AQUÍ: la dirección de TU repositorio <<<
-REPO_URL="https://github.com/TU-USUARIO/TU-REPO.git"
+REPO_URL="https://github.com/edrickaltamira-jpg/bot-stickers-audio.git"
 
 set -e
 cd "$HOME"
