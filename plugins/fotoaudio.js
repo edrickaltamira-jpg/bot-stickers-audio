@@ -10,7 +10,7 @@
 //      audio que lleve de pie "#fotoaudio".
 //
 // El audio se recorta a 10 segundos (lo que Michael quiere para sus
-// stickers) y se pega con la misma vía que usa #s+a (utils/soundSticker),
+// stickers) y se pega con la misma vía que usa #sticker (utils/soundSticker),
 // así que el sticker suena al tocarlo igual que los de video.
 // Perfecto para las fotos de Jorge con una frase encima.
 //
@@ -141,7 +141,7 @@ async function fotoASticker(entrada, salida) {
 }
 
 // Audio → Ogg Opus mono 48 kHz, recortado a MAX_SEGUNDOS.
-// Misma receta que #s+a (utils de BotStickers): 48 kbps, sin metadatos.
+// Misma receta que #sticker (utils de BotStickers): 48 kbps, sin metadatos.
 async function audioAOgg(entrada, salida) {
   await ffmpegRun([
     '-y', '-i', entrada, '-vn',
@@ -165,7 +165,7 @@ async function duracionOgg(rutaOgg) {
   }
 }
 
-// Waveform de 32 barras como lo calcula #s+a: decodifica a PCM 8 kHz
+// Waveform de 32 barras como lo calcula #sticker: decodifica a PCM 8 kHz
 // mono y toma el pico de cada tramo, normalizado a 0–99.
 async function audioWaveform(rutaOgg) {
   const pcm = filepathTemp('fotoaudio_pcm', '.pcm');
@@ -238,7 +238,7 @@ const handler = async (message, sock, reply, _isGroup, _body) => {
   const audioEsCitado = tipoCitado === 'audio';
 
   if ((tipoDirecto === 'video' || tipoCitado === 'video') && !fotoEsDirecta && !fotoEsCitada) {
-    return reply('*🎬 Eso es un video*\n\nPara un video con sonido usa *#s+a* respondiendo al video.\n#fotoaudio es para foto + audio.');
+    return reply('*🎬 Eso es un video*\n\nPara un video con sonido usa *#sticker* respondiendo al video.\n#fotoaudio es para foto + audio.');
   }
   if (!fotoEsDirecta && !fotoEsCitada) return reply(USO);
   if (!audioEsDirecto && !audioEsCitado) {

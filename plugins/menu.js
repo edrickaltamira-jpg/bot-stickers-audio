@@ -10,7 +10,7 @@ const USER_MENU = [
   '   Imagen o video a sticker.',
   '› *#s "hola"*',
   '   Sticker con texto inferior.',
-  '› *#s+a*',
+  '› *#sticker*',
   '   Sticker de video con sonido.',
   '› *#s <link>*',
   '   Sticker desde un enlace.',

@@ -2,7 +2,7 @@
 
 // Plugin nuevo para BotStickers: #descargar <link>
 // Descarga un video con yt-dlp y lo envía al chat como video normal,
-// para poder responderle luego con #recortar y después con #s+a.
+// para poder responderle luego con #recortar y después con #sticker.
 // Requiere yt-dlp instalado en Termux (pkg install -y yt-dlp).
 
 const fs = require('fs');
@@ -25,7 +25,7 @@ const USAGE = [
   '',
   'Sirve con TikTok, YouTube, Facebook, X, Instagram y Pinterest.',
   '',
-  'Después: responde al video con *#recortar* y luego con *#s+a*.',
+  'Después: responde al video con *#recortar* y luego con *#sticker*.',
   '',
 ].join('\n');
 
@@ -83,7 +83,7 @@ module.exports = {
       await sock.sendMessage(chat, {
         video: fs.readFileSync(outPath),
         mimetype: 'video/mp4',
-        caption: '📥 *Video descargado*\nAhora respóndelo con *#recortar* y luego con *#s+a*.',
+        caption: '📥 *Video descargado*\nAhora respóndelo con *#recortar* y luego con *#sticker*.',
       }, { quoted: message });
       await sendReaction(sock, message, '✅');
     } catch (err) {

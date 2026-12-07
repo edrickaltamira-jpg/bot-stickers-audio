@@ -497,7 +497,7 @@ async function stickerFromLink({ message, sock, reply, fail, link, body, withSou
     logCreating(message, `${withSound ? 'con sonido ' : ''}desde ${host}`, parseOverlayText(cleanBody));
     const downloaded = await downloadLink(link);
     input = downloaded.file;
-    if (withSound && !downloaded.isVideo) return await fail('*ⓘ El enlace contiene una imagen*\n\nUtiliza `#s` para crear el sticker. El comando `#s+a` requiere un video con audio.');
+    if (withSound && !downloaded.isVideo) return await fail('*ⓘ El enlace contiene una imagen*\n\nUtiliza `#s` para crear el sticker. El comando `#sticker` requiere un video con audio.');
 
     await withQueueNotice(queueReply(reply), async () => {
       const preFilter = await buildLinkFilter(input, full);
@@ -544,7 +544,7 @@ const sizeText = (bytes) => `*⚠️ Límite de tamaño excedido*\n\n› Tamaño
 const handler = async (message, sock, reply, _isGroup, _body, owner = false) => {
   const jid = message.key.remoteJid;
   const body = getMessageContent(message);
-  const withSound = body.split(/\s+/, 1)[0].toLowerCase() === '#s+a';
+  const withSound = body.split(/\s+/, 1)[0].toLowerCase() === '#sticker';
   const senderId = (message.key.participant || jid).replace(/:\d+@/, '@');
   const creatorName = message.pushName || senderId.split('@')[0];
   const maxSeconds = stickerSeconds(owner);
@@ -560,12 +560,12 @@ const handler = async (message, sock, reply, _isGroup, _body, owner = false) => 
   if (link) return stickerFromLink({ message, sock, reply, fail, link, body, withSound, creatorName, maxSeconds });
   if (!media) {
     return fail(withSound
-      ? '*Sticker con audio*\n\nResponde a un video con `#s+a` o envía `#s+a <link>`.'
+      ? '*Sticker con audio*\n\nResponde a un video con `#sticker` o envía `#sticker <link>`.'
       : '*Crear sticker*\n\nResponde a una imagen o video con `#s`, o envía `#s <link>`.\n\n_TikTok, Facebook, X, YouTube, Instagram y Pinterest._');
   }
   if (media.invalid) return fail('*⚠️ Formato no compatible*\n\nEnvía una imagen, un video o un GIF e inténtalo de nuevo.');
   if (media.unsupported) return fail('*⚠️ Formato no compatible*\n\nFormatos admitidos:\n› Imágenes: JPG, PNG, GIF, WEBP y BMP.\n› Videos: MP4, WEBM, MOV, AVI y 3GP.');
-  if (withSound && !media.isVideo) return fail('*ⓘ Se necesita un video*\n\nEl comando `#s+a` requiere un video con audio. Para imágenes, utiliza `#s`.');
+  if (withSound && !media.isVideo) return fail('*ⓘ Se necesita un video*\n\nEl comando `#sticker` requiere un video con audio. Para imágenes, utiliza `#s`.');
 
   const declaredSize = Number(media.content.fileLength) || 0;
   if (declaredSize > MAX_FILE_SIZE) return fail(sizeText(declaredSize));
@@ -607,4 +607,4 @@ const loggedHandler = async (message, ...rest) => {
   }
 };
 
-module.exports = { command: '#s', aliases: ['#sticker', '#stiker', '#s+a'], handler: loggedHandler, logsCommand: true };
+module.exports = { command: '#s', aliases: ['#sticker', '#stiker'], handler: loggedHandler, logsCommand: true };

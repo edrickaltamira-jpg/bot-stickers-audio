@@ -7,7 +7,7 @@ Basado en [BotStickers](https://github.com/opgbl/BotStickers) de **opgbl** (lice
 ## ✨ Qué hace
 
 - **Stickers normales y con sonido** desde fotos, videos y enlaces (TikTok, YouTube, Facebook, X, Instagram, Pinterest).
-- **Flujo cuadrado** (sticker que llena todo el cuadro): `#descargar` → `#recortar` → `#s+a`.
+- **Flujo cuadrado** (sticker que llena todo el cuadro): `#descargar` → `#recortar` → `#sticker`.
 - **`#audio`** — saca el sonido de un sticker con sonido o de un video y lo devuelve como **MP3** descargable.
 - **`#pegar` / `#copiar`** — guarda un audio (nota de voz, MP3) y pégalo en una foto o video para crear un sticker con ese sonido.
 - **`#fotoaudio`** — foto + nota de voz en un solo paso = sticker fijo con sonido (el audio se recorta a 10 segundos).
@@ -20,7 +20,7 @@ Basado en [BotStickers](https://github.com/opgbl/BotStickers) de **opgbl** (lice
 |---|---|
 | `#s` | Sticker desde una foto o video (respondiendo al mensaje). Con `#s "texto"` agrega texto. |
 | `#s <enlace>` | Sticker desde un enlace de video. Con `#s <enlace> completo`, sin recortar. |
-| `#s+a` | Sticker **con sonido** desde un video o enlace. |
+| `#sticker` | Sticker **con sonido** desde un video o enlace. |
 | `#recortar` | Recorta un video a cuadrado (1:1). Modos: `#recortar barras`, `#recortar blur`. |
 | `#toimg` | Convierte un sticker en imagen. |
 | `#tomp4` | Convierte un sticker animado en video. |

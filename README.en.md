@@ -15,7 +15,7 @@ so you can open them and read what they do.
 #### What it does
 
 - Connects to your WhatsApp as a linked device, just like WhatsApp Web.
-- Only replies when someone sends a command (#menu, #s, #s+a, #toimg, #tomp4,
+- Only replies when someone sends a command (#menu, #s, #sticker, #toimg, #tomp4,
   #recortar, #s-name and the owner commands). It never sends messages on
   its own or posts statuses.
 - The owner commands (#menu-owner, #grupos, #privado, #limite, #listagrupos, #permitir,
@@ -107,8 +107,8 @@ https://github.com/user-attachments/assets/dbd03b35-76f3-4806-a1fa-f1958b2dbc60
 | `#s "hola"` | Sticker with the text "hola" at the bottom |
 | `#s <link>` | Sticker from a link (TikTok, Facebook, X, YouTube, Instagram or Pinterest), cropped square and centered |
 | `#s <link> completo` | Same, but with the whole video centered (not cropped) |
-| `#s+a` | Video sticker with sound |
-| `#s+a <link>` | Sticker with sound from a link |
+| `#sticker` | Video sticker with sound |
+| `#sticker <link>` | Sticker with sound from a link |
 | `#toimg` | Sticker to image |
 | `#tomp4` | Animated sticker to video |
 | `#recortar` | Crops a video to 1:1 |
@@ -193,7 +193,7 @@ number. To turn them on, send `#limite on`.
 | Limit | What happens if someone goes over it |
 | --- | --- |
 | 1 s between commands | The bot waits that second, then runs it |
-| 5 s between heavy conversions (`#s+a`, `#tomp4`, `#recortar`, `#s <link>`) | The bot waits those seconds, then runs it |
+| 5 s between heavy conversions (`#sticker`, `#tomp4`, `#recortar`, `#s <link>`) | The bot waits those seconds, then runs it |
 | 10 commands every 10 s per person (always on) | It says how long to wait |
 | 6 heavy conversions per minute | It says how long to wait |
 | 15 stickers per hour per person | It says in how many minutes they can make more |
@@ -218,10 +218,10 @@ what protects the number from a ban the most.
 
 ### Stickers from links
 
-Send `#s` or `#s+a` followed by a video link, for example
+Send `#s` or `#sticker` followed by a video link, for example
 `#s https://vm.tiktok.com/...`. The bot downloads the video, removes the
 black borders and crops it square. If you add `completo`, it doesn't crop
-it and the whole video is shown. With `#s+a` the sticker has the video's
+it and the whole video is shown. With `#sticker` the sticker has the video's
 sound.
 
 It only accepts links from TikTok, Facebook, X (Twitter), YouTube,
@@ -286,7 +286,7 @@ take longer than on a high-end phone or a PC.
 
 Photos come out fast on almost any device. Videos take longer, because
 the bot converts them several times, lowering the quality each time,
-until the sticker is as small as WhatsApp allows. `#s+a` takes a bit
+until the sticker is as small as WhatsApp allows. `#sticker` takes a bit
 longer because it also extracts the audio. With a link, it first has to
 download the video, so your internet speed matters too.
 
