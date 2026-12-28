@@ -217,15 +217,14 @@ async function handleMessage(message, session) {
   if (!body && !message.message?.imageMessage && !message.message?.videoMessage) return;
   const cmd = body.split(/\s+/, 1)[0].toLowerCase();
   const plugin = commands.get(cmd);
-  if (!firstTime(message, session.handledIds)) return;
-
   const isGroup = chatId.endsWith('@g.us');
   const senderId = (message.key.participant || chatId).replace(/:\d+@/, '@');
   const owner = fromMe || isOwnerMessage(message.key, senderId);
 
   if (!plugin) {
     const masivo = commands.get('#masivo');
-    if (masivo?.tryAuto && (owner || isChatAllowed(isGroup, chatId))) {
+    if (masivo?.isActive?.(chatId) && masivo.tryAuto && (owner || isChatAllowed(isGroup, chatId))) {
+      if (!firstTime(message, session.handledIds)) return;
       const replyM = async (txt) => {
         try { return await session.sock.sendMessage(chatId, { text: `*[bot]* ${txt}` }, { quoted: message }); } catch {}
       };
@@ -233,6 +232,7 @@ async function handleMessage(message, session) {
     }
     return;
   }
+  if (!firstTime(message, session.handledIds)) return;
   const commandLog = describeCommand(message, body, isGroup, session.sock);
   if (!owner && (plugin.ownerOnly || !isChatAllowed(isGroup, chatId))) return logger.info(commandLog);
 

@@ -153,4 +153,6 @@ const handler = async (message, sock, reply, _isGroup, body) => {
   );
 };
 
-module.exports = { command: '#masivo', aliases: [], ownerOnly: true, handler, tryAuto };
+const isActive = (chatId) => activos.has(chatId);
+
+module.exports = { command: '#masivo', aliases: [], ownerOnly: true, handler, tryAuto, isActive };
